@@ -21,10 +21,9 @@ public final class Main extends Activity {
   web.setWebViewClient(new WebViewClient(){
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
    public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
-    String p=r.getUrl().getPath();
-    if("game.local".equals(r.getUrl().getHost()) && p!=null && p.matches("/[a-zA-Z0-9_.-]+")){
-     String mime=p.endsWith(".js")?"application/javascript":p.endsWith(".html")?"text/html":p.endsWith(".png")?"image/png":p.endsWith(".jpg")?"image/jpeg":"application/octet-stream";
-     try{return new WebResourceResponse(mime,null,getAssets().open(p.substring(1)));}catch(IOException e){android.util.Log.e("NainiRun",p);}
+    String name=AssetPath.clean(r.getUrl().getPath());
+    if("game.local".equals(r.getUrl().getHost()) && name!=null){
+     try{return new WebResourceResponse(AssetPath.mime(name),null,getAssets().open(name));}catch(IOException e){android.util.Log.e("NainiRun",name);}
     }
     return new WebResourceResponse("text/plain","UTF-8",null);
    }
