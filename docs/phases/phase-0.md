@@ -24,6 +24,7 @@ Branch: `phase-0-safety-baseline`. Starting point: tag `prototype-v0.2` (commit 
 - [x] HD and Lite both start. Pause menu, map travel, walking and the debug panel work
 - [x] The dev page reloads after a source change and after an asset change
 - [x] The APK builds on Linux with the same steps as `build.ps1` and Android 37.0. A test file in a subfolder was packed. It was not run on a phone or emulator
+- [ ] The Gradle build (`gradlew :app:assembleDebug`). Not tested: the Maven server refused the downloads with "too many requests"
 - [ ] `build.ps1` and `Play.ps1` run on Windows
 - [ ] The game runs on a real phone, and the numbers are written down
 
