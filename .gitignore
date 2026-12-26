@@ -1,0 +1,4 @@
+# Never commit: raw Mixamo files, release keys
+private-assets/
+*.jks
+*.keystore

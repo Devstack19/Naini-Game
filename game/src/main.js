@@ -1,4 +1,5 @@
 import {lake} from './lake.js'
+import {debugPanel} from './debug.js'
 import {heightField,elevationAt,inside,ground} from './terrain.js'
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
@@ -1146,16 +1147,18 @@ function render(){
  let status=ride?icons[ride.userData.bike?'bike':'car']+'<span>'+Math.round(abs(speed)*3.6)+' <small>km/h · '+Math.ceil(ride.userData.integrity)+'%</small></span>':icons.pistol+'<span>'+(reload>0?'•••':ammo)+' <small>/ 12</small></span>'
  if($('info').dataset.value!==status){$('info').innerHTML=status;$('info').dataset.value=status}
  }
+ renderer.info.reset()
  renderer.render(scene,cam)
 }
+const measure=debugPanel({renderer,panel:$('debug'),button:$('debugToggle'),mode:hd?'HD':'Lite',where:()=>'x '+avatar.x.toFixed(1)+' · z '+avatar.z.toFixed(1)+' · '+$('place').textContent})
 let last=0,elapsed=0,count=0,acc=0
 function frame(t){
  requestAnimationFrame(frame)
- let dt=min(.12,(t-last)/1000);last=t
+ let ms=t-last,dt=min(.12,ms/1000);last=t
  if(screen!=='hud')return
  acc+=dt
  while(acc>=1/60){step(1/60);acc-=1/60}
- render();elapsed+=dt;count++
+ render();measure(ms);elapsed+=dt;count++
  if(elapsed>5){
  console.log('fps '+(count/elapsed).toFixed(1)+' draw '+renderer.info.render.calls+' tris '+renderer.info.render.triangles+' '+[avatar.x,avatar.z,yaw].map(x=>x.toFixed(2))+' '+(ride?ride.userData.bike?'bike':'car':wet?'swim':'foot')+' hp '+health+' ammo '+ammo)
  elapsed=count=0

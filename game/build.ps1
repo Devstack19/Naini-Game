@@ -15,7 +15,7 @@ Invoke-GameTool './node_modules/.bin/esbuild.cmd' @('src/main.js','--bundle','--
 Invoke-GameTool "$bt/aapt2.exe" @('compile','--dir',"$src/res",'-o','build/res.zip')
 (Get-Content "$src/AndroidManifest.xml" -Raw).Replace('<manifest ', '<manifest package="in.lakerun" ') | Set-Content build/AndroidManifest.xml -Encoding utf8
 Invoke-GameTool "$bt/aapt2.exe" @('link','--min-sdk-version','29','--target-sdk-version','37','-I',$jar,'--manifest','build/AndroidManifest.xml','-A',"$src/assets",'-o','build/base.apk','build/res.zip')
-Invoke-GameTool javac @('-source','8','-target','8','-bootclasspath',$jar,'-d','build/classes',"$src/java/in/lakerun/Main.java")
+Invoke-GameTool javac @('-source','8','-target','8','-bootclasspath',$jar,'-sourcepath',"$src/java",'-d','build/classes',"$src/java/in/lakerun/Main.java")
 $classes=(Get-ChildItem build/classes -Recurse -Filter *.class).FullName
 Invoke-GameTool "$bt/d8.bat" (@('--lib',$jar,'--min-api','29','--output','build/apk')+$classes)
 Invoke-GameTool jar @('uf','build/base.apk','-C','build/apk','classes.dex')

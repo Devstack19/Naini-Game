@@ -1,4 +1,10 @@
 {
+  "private": true,
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "esbuild src/main.js --bundle --target=chrome74 --minify --legal-comments=inline --outfile=app/src/main/assets/run.js",
+    "test": "node tests/run.cjs"
+  },
   "dependencies": {
     "esbuild": "^0.25.5",
     "three": "^0.160.1"

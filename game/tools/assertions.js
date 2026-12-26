@@ -47,3 +47,12 @@ verify(pool.some(e=>e.life>0&&e.obj.material.color.getHex()===0x912526))
 cool=0;shoot();verify(n.rag);tick(65);verify(n.g.rig.head.position.y<.6)
 tick(260);verify(!n.rag)
 console.log('Two hits, particles, fall, recovery OK')
+import {meter} from './debug.js'
+{
+ let m=meter(),shown=0
+ for(let i=0;i<60;i++)if(m.add(i===59?100:20,i%3?200:500,1000))shown++
+ let s=m.read()
+ verify(shown===2&&Math.round(s.avg)===50&&s.worst===20&&s.most===500&&s.calls===302&&s.tris===1000)
+ verify(renderer.info.autoReset===false)
+ console.log('Debug numbers OK')
+}
