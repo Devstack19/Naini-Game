@@ -30,6 +30,8 @@ Vehicle contact uses multiple collision probes and bends mesh vertices on impact
 
 Open this folder in Android Studio. The project uses a hardware-accelerated offline WebView with Three.js, WebGL and OpenGL ES 3.0. No internet permission is requested. Android 10 is the minimum (API 29) and Android 17 the target (API 37). The build was exercised on the local Android 17 x86_64 virtual phone with host graphics. Other Android versions, physical phones and sustained thermal performance remain untested.
 
+- `npm run dev` opens the game in a desktop browser at http://localhost:5173 and reloads it after each change. `npm run build` writes the game bundle and `npm test` runs every automatic check. These work on any system.
+- The pause menu and F3 switch on a debug panel with fps, draw calls, triangles, memory and position. To measure on a real phone, follow [PHONE_TEST.md](../docs/PHONE_TEST.md).
 - `npm ci` restores JavaScript dependencies when needed. Run `.\build.ps1` after editing JavaScript to regenerate the bundled assets and debug-signed APK using the local SDK. Then `.\gradlew.bat :app:assembleDebug` builds through Gradle. Use a private release key before any public distribution.
 - `node tools/check.cjs` runs fixed-step checks without WebGL. They cover finite geometry, spawn, shoreline, both vehicle types, health loss, mesh damage, swimming, hit particles and ragdoll recovery. Emulator screenshots are in `checks`.
 - `python tools/map.py`, `python tools/city.py` and `python tools/dem.py` rebuild the local map data from the source extracts in `data`. The Microsoft downloads are named `naini.gz` and `west.gz` and correspond to India quadkeys 123130201 and 123130200.
